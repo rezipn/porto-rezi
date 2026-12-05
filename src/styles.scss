@@ -1,3 +1,303 @@
-body { margin: 0; background: #050505; overflow-x: hidden; }
-html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+/* ===== Tema monokrom (rebuild swarm) ===== */
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --ink: #111111;
+  --ink-2: #555555;
+  --ink-3: #8a8a8a;
+  --line: #e4e4e0;
+  --line-2: #d4d4d0;
+  --font: 'Geist', 'Inter', system-ui, -apple-system, Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  color-scheme: light;
+}
 
+/* ===== Mode gelap ===== */
+[data-theme='dark'] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --ink: #f5f5f2;
+  --ink-2: #b8b8b2;
+  --ink-3: #7d7d76;
+  --line: #262626;
+  --line-2: #333330;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+a { color: inherit; }
+
+/* ===== Keadaan swarm: elemen disembunyikan sampai dibangun kursor ===== */
+body.swarm-armed [data-build] { opacity: 0; }
+body.swarm-armed [data-build].built { opacity: 1; }
+
+/* ===== Bar kontrol melayang (Building % · Menu · Skip · Sound · Swarm · Theme) ===== */
+#swarm-bar {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  white-space: nowrap;
+  animation: bar-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes bar-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+#swarm-bar .bar-progress {
+  font-variant-numeric: tabular-nums;
+  padding: 4px 6px;
+}
+
+#swarm-bar .bar-sep {
+  width: 1px;
+  align-self: stretch;
+  background: color-mix(in srgb, var(--bg) 30%, transparent);
+  margin: 2px 6px;
+}
+
+#swarm-bar button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#swarm-bar button:hover {
+  background: color-mix(in srgb, var(--bg) 16%, transparent);
+}
+
+#swarm-bar kbd {
+  font: inherit;
+  font-size: 10px;
+  border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 2px;
+}
+
+@media (max-width: 640px) {
+  #swarm-bar {
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 11px;
+    padding: 7px 10px;
+    animation-name: bar-in-mobile;
+  }
+
+  @keyframes bar-in-mobile {
+    from { opacity: 0; transform: translate(50%, 18px) scale(0.95); }
+    to { opacity: 1; transform: translateX(50%); }
+  }
+}
+
+/* ===== Menu Ctrl+K ===== */
+#swarm-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14vh 20px 20px;
+}
+
+#swarm-menu[hidden] { display: none; }
+
+.menu-box {
+  width: min(520px, 100%);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  animation: menu-in 0.25s ease both;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.menu-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 16px 18px;
+  outline: none;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.menu-list li {
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.menu-list li.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ===== Gerbang masuk ala sharjeelafzaal.com: ring kursor + hitungan 100 ===== */
+body.swarm-gated { overflow: hidden; }
+
+#swarm-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0a0a0a;
+  color: #f5f5f2;
+  padding: 28px clamp(20px, 6vw, 80px);
+  display: flex;
+  flex-direction: column;
+}
+
+.gate-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gate-main {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-top: 120px; /* ruang untuk ring kursor di kiri atas */
+}
+
+.gate-count {
+  font-size: clamp(120px, 22vw, 260px);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-heading {
+  font-size: clamp(22px, 3.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 28px 0 32px;
+  min-height: 1.3em;
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.gate-actions.ready {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.gate-btn {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.gate-btn-primary {
+  background: #f5f5f2;
+  color: #0a0a0a;
+  border: 1px solid #f5f5f2;
+  border-radius: 999px;
+  padding: 14px 28px;
+  box-shadow: 0 0 0 3px #0a0a0a, 0 0 0 4px #f5f5f2;
+  transition: opacity 0.25s ease;
+}
+
+.gate-btn-primary:hover { opacity: 0.85; }
+
+.gate-btn-link {
+  background: none;
+  border: none;
+  color: #f5f5f2;
+  padding: 8px 2px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.gate-btn-link:hover { opacity: 0.7; }
+
+.gate-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #9a9a94;
+  max-width: 340px;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

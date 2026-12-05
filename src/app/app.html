@@ -1,224 +1,500 @@
-<header class="nav">
-  <span class="logo">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 40" fill="none" aria-label="Logo"><g id="logomark"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 0C17.5523 0 18 0.447715 18 1V8.39648C18 8.61918 18.2693 8.7307 18.4268 8.57324L26.4141 0.585938C26.7891 0.210936 27.2978 7.97938e-05 27.8281 0H36.5859C36.8511 4.04019e-05 37.1055 0.105468 37.293 0.292969L40.293 3.29297C40.6834 3.68347 40.6834 4.31653 40.293 4.70703L36.4268 8.57324C36.2693 8.73073 36.3808 8.99997 36.6035 9H44.5859C44.8511 9.00004 45.1055 9.10547 45.293 9.29297L48.293 12.293C48.6834 12.6835 48.6834 13.3165 48.293 13.707L44.3535 17.6465C44.1583 17.8417 44.1583 18.1583 44.3535 18.3535L47.5859 21.5859C48.4914 22.4914 49 23.7195 49 25C49 26.2805 48.4913 27.5086 47.5859 28.4141L36.5859 39.4141C36.2109 39.7891 35.7022 39.9999 35.1719 40H32C31.4477 40 31 39.5523 31 39V31.6035C31 31.3808 30.7307 31.2693 30.5732 31.4268L22.5859 39.4141C22.2109 39.7891 21.7022 39.9999 21.1719 40H12.4141C12.1489 40 11.8945 39.8945 11.707 39.707L8.70703 36.707C8.31661 36.3165 8.31661 35.6835 8.70703 35.293L12.5732 31.4268C12.7307 31.2693 12.6192 31 12.3965 31H4.41406C4.1489 31 3.89453 30.8945 3.70703 30.707L0.707031 27.707C0.316606 27.3165 0.316607 26.6835 0.707031 26.293L4.64648 22.3535C4.8417 22.1583 4.8417 21.8417 4.64648 21.6465L1.41406 18.4141C0.508652 17.5086 0 16.2805 0 15C0 13.7195 0.508651 12.4914 1.41406 11.5859L12.4141 0.585938C12.7891 0.210936 13.2978 8.00463e-05 13.8281 0H17ZM20.0713 9C18.7452 9 17.4728 9.52716 16.5352 10.4648L5.85352 21.1465C5.53861 21.4615 5.76165 21.9999 6.20703 22H20.793C21.2383 22.0001 21.4613 22.5386 21.1465 22.8535L13.8535 30.1465C13.5386 30.4615 13.7616 30.9999 14.207 31H28.9287C30.2548 31 31.5272 30.4728 32.4648 29.5352L43.1465 18.8535C43.4417 18.5583 43.2642 18.0663 42.874 18.0059L42.793 18H28.207C27.7616 18 27.5386 17.4615 27.8535 17.1465L35.1465 9.85352C35.4614 9.53855 35.2384 9.00006 34.793 9H20.0713Z" fill="#a3a3a3"/></g></svg>
-  reziipn
-  </span>
+<!-- Kanvas swarm: kursor-kursor membangun halaman di atas lapisan ini -->
+<canvas id="swarm-canvas" aria-hidden="true"></canvas>
+
+<header class="nav" data-build="box">
+  <a class="logo" href="#atas">reziipn</a>
   <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#work">PROJECTS</a>
-    <a href="#contact">CONTACT</a>
+    <a href="#sekarang">Now</a>
+    <a href="#kerja">Work</a>
+    <a href="#layanan">Services</a>
+    <a href="#pengalaman">Experience</a>
+    <a href="#catatan">Notes</a>
+    <a href="#kontak">Contact</a>
   </nav>
 </header>
 
-<main class="hero">
-  <h1 class="hero-left fade-up">
-    BUILDING<br>
-    SYSTEMS THAT<br>
-    MOVE
-  </h1>
+<main id="atas">
 
-  <div class="hero-photo fade-up delay-1">
-    <img src="rezi.png" alt="Rezi Palifta" />
-  </div>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <p class="hero-eyebrow" data-build="type">Rezi Palifta Nadaredo — Demak / Semarang, Indonesia</p>
+    <h1 class="hero-title" data-build="type">IT Inventory Staff building web systems for a garment factory.</h1>
+    <p class="hero-sub" data-build="type">
+      Saya satu-satunya IT di PT Jumpwin Sports Indonesia. Sehari-hari mengurus inventori,
+      jaringan, dan dokumen kepabeanan — dan membangun sistem web yang dipakai pabrik setiap hari.
+      <em>Now building Angular frontend skills.</em>
+    </p>
+    <div class="hero-meta" data-build="box">
+      <span>S1 Teknik Informatika, Universitas Semarang</span>
+      <span>Cumlaude · IPK 3,80</span>
+      <span>TOEFL 500</span>
+    </div>
+  </section>
 
-  <p class="hero-small fade-up delay-1">
-    IT & ERP ADMINISTRATOR, TELKOMSEL WORKFORCE MANAGEMENT,<br>
-    COMPUTER SCIENCE GRADUATE<br>
-    NOW BUILDING ANGULAR FRONTEND SKILLS
-  </p>
+  <!-- ===== SEKARANG / NOW ===== -->
+  <section class="section" id="sekarang">
+    <div class="section-head" data-build="box">
+      <span class="section-no">01</span>
+      <h2>Now</h2>
+      <p>Apa yang sedang terjadi sekarang. Diperbarui Desember 2026.</p>
+    </div>
+    <ul class="now-list">
+      <li data-build="box">
+        <span class="now-key">Building</span>
+        <span class="now-val">zeerp — ERP garmen PT Jumpwin yang kini dipakai lintas departemen, dari pembelian sampai invoice.</span>
+      </li>
+      <li data-build="box">
+        <span class="now-key">Applying</span>
+        <span class="now-val">CPNS 2026 — Pranata Komputer Ahli Pertama, BPS Provinsi Jawa Tengah.</span>
+      </li>
+      <li data-build="box">
+        <span class="now-key">Learning</span>
+        <span class="now-val">Angular frontend lebih dalam: signals, standalone components, GSAP + ScrollTrigger, Lenis, Motion.</span>
+      </li>
+      <li data-build="box">
+        <span class="now-key">Experimenting</span>
+        <span class="now-val">MediaPipe hand tracking — efek gestur tangan, portal filter, dan partikel yang dikendalikan tangan.</span>
+      </li>
+      <li data-build="box">
+        <span class="now-key">Selling</span>
+        <span class="now-val">GaraZee — oli dan sparepart untuk semua motor. Terlaris: Motul, Shell, Yamalube.</span>
+      </li>
+    </ul>
+  </section>
 
-  <h2 class="hero-right fade-up delay-2">
-  FROM COMPLEX DATA<br>
-  TO CLEAR SYSTEMS
-  </h2>
-  <div class="hero-note hero-note-right fade-up delay-2">
-  <span class="squares"><i></i><i></i></span>
-  BUILDING SYSTEMS THAT MOVE<br>
-  FROM COMPLEX DATA TO CLEAR SYSTEMS
-</div>
+  <!-- ===== PETA SISTEM (vektor bergerak) ===== -->
+  <section class="section" id="peta">
+    <div class="section-head" data-build="box">
+      <span class="section-no">02</span>
+      <h2>System map</h2>
+      <p>Bagaimana sistem yang saya bangun saling terhubung.</p>
+    </div>
 
-<div class="hero-note hero-note-left fade-up delay-1">
-  CREATING SYSTEMS THAT<br>
-  FEEL AS CLEAR AS<br>
-  THEY WORK
-</div>
-<div class="hero-logo fade-up delay-2">Z</div>
-</main>
-<section id="about" class="about reveal">
-  <p class="dots">▪▪</p>
-  <h2>DESIGNING SYSTEMS THAT FEEL <br> AS CLEAR AS THEY ARE USEFUL.</h2>
-  <p class="about-text">COMPUTER SCIENCE GRADUATE (CUM LAUDE, GPA 3.80) WITH EXPERIENCE IN IT INVENTORY, OPERATIONS, LOGISTICS ADMINISTRATION, AND CUSTOMER SERVICE. SKILLED IN MANAGING INVENTORY AND OPERATIONAL DATA, MONITORING PERFORMANCE, AND COORDINATING ACROSS TEAMS TO ENSURE PROCESSES RUN EFFECTIVELY AND MEET TARGETS.</p>
-  <p class="about-text">CURRENTLY IT INVENTORY STAFF AT PT JUMPWIN SPORTS INDONESIA — MANAGING ECOUNT ERP INVENTORY, MIKROTIK/CAPSMAN NETWORKS, CCTV SYSTEMS, AND CUSTOMS DOCUMENTATION (CEISA 4.0, PIB/PEB), AND BUILDING EXCEL DASHBOARDS FOR IT AND CUSTOMS REPORTING. PREVIOUSLY WORKFORCE MANAGEMENT AND TEAM LEADER (PIC) AT PT INFOMEDIA NUSANTARA / TELKOM, MONITORING KPIS SUCH AS AHT AND ART, CAPACITY PLANNING FROM DEMAND TRENDS, AND RESOLVING OPERATIONAL ISSUES QUICKLY AND EFFECTIVELY; AND LOGISTICS ADMINISTRATOR USING SAP FOR SHIPMENT AND EXPORT DOCUMENTATION.</p>
-  <p class="about-text">POSSESSES STRONG COMMUNICATION SKILLS, IS SOLUTION-ORIENTED, AND CAPABLE OF WORKING UNDER PRESSURE WITH A HIGH LEVEL OF ATTENTION TO DETAIL. NOW BUILDING ANGULAR FRONTEND SKILLS TO TURN COMPLEX OPERATIONAL DATA INTO CLEAR, WORKING SYSTEMS. READY TO CONTRIBUTE TO IMPROVING OPERATIONAL EFFICIENCY AND SERVICE QUALITY IN A DYNAMIC WORK ENVIRONMENT.</p>
-  <a class="about-link" href="#work">[ SELECTED WORK ]</a>
-
-  <div class="about-visual">
-  <lottie-player
-  src="animations/about-isometric.json"
-  background="transparent"
-  speed="1"
-  loop
-  autoplay>
-</lottie-player>
-
-</div>
-
-</section>
-
-<section id="work" class="work reveal">
-  <p class="dots">▪▪</p>
-  <h2 class="work-title">SELECTED WORK</h2>
-
-  <div class="work-list">
-    <a class="work-row" href="https://docs.google.com/spreadsheets/d/1WSKOyjbO1NnnI8hNEBpi5oA7vTTxuZwbUjUJ3EiIQME/edit?gid=0#gid=0" target="_blank" rel="noopener">
-      <span>ERP GARMENT — BARANG MASUK TO FINISH GOOD</span>
-      <span>ERP / GOOGLE SHEETS</span>
-      <span>2026</span>
-    </a>
-    <a class="work-row" href="https://docs.google.com/spreadsheets/d/1uxklPZMTBV6cnHCr13-PK5M4FgPnZHzuH8gtq9RklX0/edit?gid=1802766386#gid=1802766386" target="_blank" rel="noopener">
-      <span>INVENTORY DASHBOARD</span>
-      <span>DATA / DASHBOARD</span>
-      <span>2026</span>
-    </a>
-    <a class="work-row" href="https://datastudio.google.com/reporting/15d0b337-8bf4-4d1d-990b-a3d0ebe7140b/page/p_0ip1r7uyyd" target="_blank" rel="noopener">
-      <span>WORKFORCE CAPACITY PLANNING — TELKOM</span>
-      <span>DATA ANALYSIS / LOOKER STUDIO</span>
-      <span>2025</span>
-    </a>
-    <article class="work-row">
-      <span>ASURANSIKU — ANIMATED INSURANCE SITE</span>
-      <span>ANGULAR FRONTEND / IN PROGRESS</span>
-      <span>2026</span>
-    </article>
-    <a class="work-row" href="https://github.com/rezipn/Rineksa-Jaya" target="_blank" rel="noopener">
-      <span>RINEKSA JAYA — COMPANY PROFILE LAWYERS</span>
-      <span>WEB / HTML CSS JS</span>
-      <span>2023</span>
-    </a>
-    <a class="work-row" href="https://github.com/rezipn/DhiazCatering" target="_blank" rel="noopener">
-      <span>DHIAZ CATERING — ORDERING APP (THESIS)</span>
-      <span>LARAVEL FULL-STACK</span>
-      <span>2023</span>
-    </a>
-  </div>
-</section>
-<div class="marquee">
-  <div class="marquee-track">
-    <span>TURNING COMPLEXITY INTO CLARITY ▪▪ DATA / INVENTORY / ANGULAR ▪▪ BUILDING SYSTEMS THAT MOVE ▪▪</span>
-    <span>TURNING COMPLEXITY INTO CLARITY ▪▪ DATA / INVENTORY / ANGULAR ▪▪ BUILDING SYSTEMS THAT MOVE ▪▪</span>
-    <span>TURNING COMPLEXITY INTO CLARITY ▪▪ DATA / INVENTORY / ANGULAR ▪▪ BUILDING SYSTEMS THAT MOVE ▪▪</span>
-    <span>TURNING COMPLEXITY INTO CLARITY ▪▪ DATA / INVENTORY / ANGULAR ▪▪ BUILDING SYSTEMS THAT MOVE ▪▪</span>
-  </div>
-</div>
-<section class="marquee marquee-2">
-  <div class="marquee-track">
-    <span>IT & ERP ADMINISTRATOR ▪▪ TELKOMSEL WORKFORCE MANAGEMENT ▪▪ TEAM LEADER MIGRATION INDIHOME PACKAGE ▪▪&nbsp;</span>
-    <span>IT & ERP ADMINISTRATOR ▪▪ TELKOMSEL WORKFORCE MANAGEMENT ▪▪ TEAM LEADER MIGRATION INDIHOME PACKAGE ▪▪&nbsp;</span>
-    <span>IT & ERP ADMINISTRATOR ▪▪ TELKOMSEL WORKFORCE MANAGEMENT ▪▪ TEAM LEADER MIGRATION INDIHOME PACKAGE ▪▪&nbsp;</span>
-    <span>IT & ERP ADMINISTRATOR ▪▪ TELKOMSEL WORKFORCE MANAGEMENT ▪▪ TEAM LEADER MIGRATION INDIHOME PACKAGE ▪▪&nbsp;</span>
-  </div>
-</section>
-<section class="marquee marquee-3">
-  <div class="marquee-track">
-    <span>IT INVENTORY ▪▪ DATA &amp; DASHBOARD ▪▪ ANGULAR FRONTEND ▪▪&nbsp;</span>
-    <span>IT INVENTORY ▪▪ DATA &amp; DASHBOARD ▪▪ ANGULAR FRONTEND ▪▪&nbsp;</span>
-    <span>IT INVENTORY ▪▪ DATA &amp; DASHBOARD ▪▪ ANGULAR FRONTEND ▪▪&nbsp;</span>
-    <span>IT INVENTORY ▪▪ DATA &amp; DASHBOARD ▪▪ ANGULAR FRONTEND ▪▪&nbsp;</span>
-  </div>
-</section>
-
-<section class="process reveal" id="process"> 
-  <p class="dots">▪▪</p>
-  <h2>INSIDE THE<br>PROCESS</h2>
-  <p class="process-link">[ HOW I WORK ]</p>
-
-  <div class="process-track">
-    <div class="process-shuttle" [style.transform]="'translateX(' + activeProcess() * 100 + '%)'"></div>
-  </div>
-
-  <div class="process-grid" (mouseleave)="resumeProcess()">
-  <article class="process-card" [class.active]="activeProcess() === 0" (mouseenter)="setProcess(0)">
-    
-    <div class="process-img">
-      <span class="process-num">01</span>
-      <svg class="process-anim anim-flow" viewBox="0 0 120 60">
-        <line x1="15" y1="30" x2="105" y2="30" stroke="#555" stroke-width="2"/>
-        <circle cx="15" cy="30" r="7" fill="none" stroke="#fff" stroke-width="2"/>
-        <circle cx="60" cy="30" r="7" fill="none" stroke="#fff" stroke-width="2"/>
-        <circle cx="105" cy="30" r="7" fill="none" stroke="#fff" stroke-width="2"/>
-        <circle class="flow-dot" cx="15" cy="30" r="4" fill="#fff"/>
+    <div class="map" data-build="vector">
+      <svg viewBox="0 0 960 360" role="img" aria-label="Diagram arsitektur: Angular di browser terhubung ke Supabase dan di-deploy ke GitHub Pages">
+        <g class="map-nodes">
+          <rect x="40" y="140" width="170" height="80" rx="6"></rect>
+          <rect x="395" y="140" width="170" height="80" rx="6"></rect>
+          <rect x="750" y="140" width="170" height="80" rx="6"></rect>
+          <rect x="395" y="40" width="170" height="60" rx="6"></rect>
+          <rect x="395" y="260" width="170" height="60" rx="6"></rect>
+        </g>
+        <g class="map-links">
+          <path d="M210 180 H395"></path>
+          <path d="M565 180 H750"></path>
+          <path d="M480 140 V100"></path>
+          <path d="M480 220 V260"></path>
+        </g>
+        <g class="map-labels">
+          <text x="125" y="175">Angular</text>
+          <text x="125" y="196" class="small">browser · TypeScript</text>
+          <text x="480" y="175">Supabase</text>
+          <text x="480" y="196" class="small">PostgreSQL · Auth · RLS</text>
+          <text x="835" y="175">GitHub Pages</text>
+          <text x="835" y="196" class="small">deploy otomatis</text>
+          <text x="480" y="76">9 peran akses</text>
+          <text x="480" y="296">ledger stok</text>
+        </g>
       </svg>
     </div>
+  </section>
 
-    <p>UNDERSTAND THE FLOW</p>
-  </article>
-  <article class="process-card" [class.active]="activeProcess() === 1" (mouseenter)="setProcess(1)">
-    <div class="process-img">
-  <span class="process-num">02</span>
-  <svg class="process-anim anim-build" viewBox="0 0 120 60">
-    <rect class="block b1" x="20" y="38" width="24" height="14" fill="none" stroke="#fff" stroke-width="2"/>
-    <rect class="block b2" x="48" y="38" width="24" height="14" fill="none" stroke="#fff" stroke-width="2"/>
-    <rect class="block b3" x="34" y="20" width="24" height="14" fill="none" stroke="#fff" stroke-width="2"/>
-    <rect class="block b4" x="62" y="20" width="24" height="14" fill="none" stroke="#fff" stroke-width="2"/>
-  </svg>
-</div>
-
-    <p>BUILD THE SYSTEM</p>
-  </article>
-  <article class="process-card" [class.active]="activeProcess() === 2" (mouseenter)="setProcess(2)">
-    <div class="process-img">
-  <span class="process-num">03</span>
-  <svg class="process-anim anim-test" viewBox="0 0 120 60">
-    <rect class="bar bar1" x="25" y="30" width="12" height="22" fill="#fff"/>
-    <rect class="bar bar2" x="45" y="20" width="12" height="32" fill="#fff"/>
-    <rect class="bar bar3" x="65" y="26" width="12" height="26" fill="#fff"/>
-    <path class="check" d="M82 32 L90 40 L104 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-  </svg>
-</div>
-
-    <p>TEST WITH REAL DATA</p>
-  </article>
-  <article class="process-card" [class.active]="activeProcess() === 3" (mouseenter)="setProcess(3)">
-    <div class="process-img">
-  <span class="process-num">04</span>
-  <svg class="process-anim anim-clear" viewBox="0 0 120 60">
-    <circle class="clear-ring" cx="60" cy="30" r="16" fill="none" stroke="#fff" stroke-width="2"/>
-    <circle class="clear-dot" cx="60" cy="30" r="5" fill="#fff"/>
-    <path class="spark s1" d="M60 4 L60 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-    <path class="spark s2" d="M60 48 L60 56" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-    <path class="spark s3" d="M34 30 L42 30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-    <path class="spark s4" d="M78 30 L86 30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-</div>
-
-    <p>MAKE IT CLEAR</p>
-  </article>
-</div>
-
-</section>
-<section id="contact" class="contact reveal">
-  <h2>LET'S CREATE<br>SOMETHING MEANINGFUL</h2>
-  <p class="contact-text">
-    OPEN FOR ANGULAR FRONTEND, DATA, AND IT SYSTEM PROJECTS.
-    LET'S TURN YOUR IDEAS INTO A CLEAR, WORKING SYSTEM.
-  </p>
-  <a class="contact-link" href="mailto:reziipn@gmail.com">[ CONTACT ME ]</a>
-  <div class="footer-menu">
-      <a href="#" class="active">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#work">PROJECTS</a>
-      <a href="#process">PROCESS</a>
-      <a href="https://www.linkedin.com/in/reziipn/overlay/contact-info/" target="_blank" rel="noopener">CONTACT</a>
-      <a href="https://github.com/rezipn" target="_blank" rel="noopener">GITHUB</a>
-      <a href="https://www.linkedin.com/in/reziipn" target="_blank" rel="noopener">LINKEDIN</a>
-      <a href="mailto:reziipn@gmail.com">EMAIL</a>
+  <!-- ===== LAYANAN ===== -->
+  <section class="section" id="layanan">
+    <div class="section-head" data-build="box">
+      <span class="section-no">03</span>
+      <h2>What I do</h2>
+      <p>Keahlian yang terbukti dari pekerjaan dan proyek nyata.</p>
     </div>
 
-  <p class="footer-big messy"><span>R</span><span>e</span><span>z</span><span>i</span><span class="space">&nbsp;</span><span>P</span><span>a</span><span>l</span><span>i</span><span>f</span><span>t</span><span>a</span></p>
-  <p class="footer-small">ALL RIGHTS RESERVED — REZI PALIFTA NADAREDO</p>
-</section>
+    <div class="cards">
+      <article class="card" data-build="card">
+        <div class="card-top"><h3>Web App</h3><span class="card-no">01</span><span class="card-badge">W</span></div>
+        <svg class="card-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 88 L100 108 L180 88 L100 68 Z"></path>
+          <rect x="62" y="30" width="76" height="48" rx="3"></rect>
+          <path d="M62 42 H138 M74 54 H120 M74 64 H108"></path>
+          <path d="M100 78 V88"></path>
+        </svg>
+        <p>Aplikasi web Angular dari nol sampai live, lengkap dengan login dan hak akses.</p>
+      </article>
 
-<a class="to-top" href="#" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-</a>
+      <article class="card" data-build="card">
+        <div class="card-top"><h3>ERP &amp; Dashboard</h3><span class="card-no">02</span><span class="card-badge">E</span></div>
+        <svg class="card-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 88 L100 108 L180 88 L100 68 Z"></path>
+          <rect x="55" y="26" width="90" height="52" rx="3"></rect>
+          <path d="M65 66 L85 50 L100 58 L125 38"></path>
+          <path d="M65 72 H135"></path>
+        </svg>
+        <p>Sistem operasional pabrik: order, produksi, QC, pengiriman, sampai invoice.</p>
+      </article>
 
+      <article class="card" data-build="card">
+        <div class="card-top"><h3>Sistem Inventori</h3><span class="card-no">03</span><span class="card-badge">I</span></div>
+        <svg class="card-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 88 L100 108 L180 88 L100 68 Z"></path>
+          <path d="M70 78 V48 L100 38 L130 48 V78 L100 88 Z"></path>
+          <path d="M70 48 L100 58 L130 48 M100 58 V88"></path>
+        </svg>
+        <p>Stok per rak dan per lot dengan ledger yang bisa ditelusur dari bahan sampai barang jadi.</p>
+      </article>
+
+      <article class="card" data-build="card">
+        <div class="card-top"><h3>Otomasi Excel</h3><span class="card-no">04</span><span class="card-badge">X</span></div>
+        <svg class="card-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 88 L100 108 L180 88 L100 68 Z"></path>
+          <rect x="58" y="28" width="84" height="50" rx="3"></rect>
+          <path d="M58 42 H142 M58 56 H142 M86 28 V78 M114 28 V78"></path>
+        </svg>
+        <p>Dashboard dan laporan otomatis yang menggantikan rekap manual berjam-jam.</p>
+      </article>
+
+      <article class="card" data-build="card">
+        <div class="card-top"><h3>Jaringan &amp; CCTV</h3><span class="card-no">05</span><span class="card-badge">N</span></div>
+        <svg class="card-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 88 L100 108 L180 88 L100 68 Z"></path>
+          <circle cx="100" cy="40" r="7"></circle>
+          <circle cx="66" cy="64" r="5"></circle>
+          <circle cx="134" cy="64" r="5"></circle>
+          <path d="M95 46 L70 59 M105 46 L130 59 M71 64 H129"></path>
+        </svg>
+        <p>MikroTik, access point, dan 26 kamera Dahua untuk satu kawasan pabrik.</p>
+      </article>
+
+      <article class="card" data-build="card">
+        <div class="card-top"><h3>Dokumen Kepabeanan</h3><span class="card-no">06</span><span class="card-badge">C</span></div>
+        <svg class="card-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 88 L100 108 L180 88 L100 68 Z"></path>
+          <path d="M74 30 H118 L128 42 V80 H74 Z"></path>
+          <path d="M118 30 V42 H128 M84 54 H118 M84 66 H110"></path>
+        </svg>
+        <p>CEISA 4.0, PIB/PEB, dan klasifikasi barang kawasan berikat.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== SELECTED WORK ===== -->
+  <section class="section" id="kerja">
+    <div class="section-head" data-build="box">
+      <span class="section-no">04</span>
+      <h2>Selected work</h2>
+      <p>Proyek yang benar-benar dibangun dan dipakai. 2026 · 5 proyek.</p>
+    </div>
+
+    <article class="project" data-build="box">
+      <div class="project-head">
+        <span class="project-no">P.01</span>
+        <h3>zeerp</h3>
+      </div>
+      <p class="project-lead">ERP garmen untuk PT Jumpwin Sports Indonesia, dibangun atas perintah atasan dan dipakai lintas departemen.</p>
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Perancang &amp; pengembang tunggal</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Angular, Supabase, PostgreSQL, GSAP, ECharts</dd></div>
+      </dl>
+      <figure class="project-img" data-build="image">
+        <span class="img-placeholder">Dashboard zeerp</span>
+        <figcaption>Fig. 01 · dashboard operasional dan keuangan per periode</figcaption>
+      </figure>
+      <ul class="project-points">
+        <li>Alur lengkap: Pembelian → Barang Masuk → Gudang Bahan → Cutting → Produksi → Finishing &amp; QC → Gudang FG → Surat Jalan → Invoice.</li>
+        <li>9 peran akses per departemen, ditegakkan di level database dengan Row Level Security.</li>
+        <li>Produksi Per Jam per line meniru sheet Excel pabrik: SMV manual dari IE, EFF terhitung otomatis.</li>
+        <li>Stok per rak dan per lot, ketertelusuran dari order sampai lot bahan.</li>
+      </ul>
+    </article>
+
+    <article class="project" data-build="box">
+      <div class="project-head">
+        <span class="project-no">P.02</span>
+        <h3>Nestly</h3>
+      </div>
+      <p class="project-lead">Aplikasi keuangan berdua: target tabungan bersama, transaksi per orang, dan saldo yang selalu sinkron.</p>
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Pengembang tunggal</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Angular, Supabase Auth, Reactive Forms</dd></div>
+      </dl>
+      <figure class="project-img" data-build="image">
+        <span class="img-placeholder">Dashboard Nestly</span>
+        <figcaption>Fig. 02 · ringkasan per orang dan progres target</figcaption>
+      </figure>
+      <ul class="project-points">
+        <li>Login email + password dengan route guard dan RLS di semua tabel.</li>
+        <li>Live di GitHub Pages dan dipakai setiap hari di HP.</li>
+      </ul>
+    </article>
+
+    <article class="project" data-build="box">
+      <div class="project-head">
+        <span class="project-no">P.03</span>
+        <h3>NotaZee</h3>
+      </div>
+      <p class="project-lead">Pembuat nota dan invoice dengan delapan template, tersimpan otomatis di browser.</p>
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Pengembang tunggal</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Angular, localStorage, print CSS</dd></div>
+      </dl>
+      <figure class="project-img" data-build="image">
+        <span class="img-placeholder">Editor NotaZee</span>
+        <figcaption>Fig. 03 · editor nota lebar penuh dengan pratinjau cetak</figcaption>
+      </figure>
+      <ul class="project-points">
+        <li>Delapan template nota, diskon dan pajak per toko, hasil cetak rapi.</li>
+      </ul>
+    </article>
+
+    <article class="project" data-build="box">
+      <div class="project-head">
+        <span class="project-no">P.04</span>
+        <h3>Bestie Bill</h3>
+      </div>
+      <p class="project-lead">Pemisah tagihan dari foto struk. Masih WIP: OCR untuk struk Indonesia belum cukup andal, jadi dihentikan dengan jujur.</p>
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Pengembang tunggal</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Angular, Node/Express, REST via fetch</dd></div>
+      </dl>
+      <ul class="project-points">
+        <li>Repo publik sebagai WIP; pelajaran utamanya: tahu kapan berhenti.</li>
+      </ul>
+    </article>
+
+    <article class="project" data-build="box">
+      <div class="project-head">
+        <span class="project-no">P.05</span>
+        <h3>PT Gunung Mas Indah</h3>
+      </div>
+      <p class="project-lead">Website company profile untuk distributor resmi pelumas Pertamina di Semarang — perusahaan keluarga yang berdiri sejak 1972 dengan 800+ pelanggan industri, armada, dan otomotif.</p>
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Web developer (freelance)</dd></div>
+        <div><dt>When</dt><dd>2025</dd></div>
+        <div><dt>Stack</dt><dd>Website company profile</dd></div>
+      </dl>
+      <figure class="project-img" data-build="image">
+        <span class="img-placeholder">gunungmasindahpt.com</span>
+        <figcaption>Fig. 04 · halaman utama distributor oli Pertamina</figcaption>
+      </figure>
+      <ul class="project-points">
+        <li>Profil perusahaan, katalog layanan pelumasan, dan galeri — <a href="https://gunungmasindahpt.com/" target="_blank" rel="noopener">gunungmasindahpt.com ↗</a></li>
+        <li>Perusahaan peraih penghargaan Pertamina: Best Sales, Best Industry Agent, Best Acquisition.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ===== ANGKA ===== -->
+  <section class="section" id="angka">
+    <div class="section-head" data-build="box">
+      <span class="section-no">05</span>
+      <h2>By the numbers</h2>
+      <p>Dihitung, bukan dikarang.</p>
+    </div>
+    <div class="numbers">
+      <div class="number" data-build="count">
+        <span class="number-value" data-count="9">9</span>
+        <span class="number-label">peran akses per departemen di zeerp</span>
+      </div>
+      <div class="number" data-build="count">
+        <span class="number-value" data-count="6">6</span>
+        <span class="number-label">line produksi dimonitor per jam</span>
+      </div>
+      <div class="number" data-build="count">
+        <span class="number-value" data-count="331">331</span>
+        <span class="number-label">karyawan terlayani sistem pabrik</span>
+      </div>
+      <div class="number" data-build="count">
+        <span class="number-value" data-count="5">5</span>
+        <span class="number-label">proyek web dibangun dan di-deploy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GARAZEE ===== -->
+  <section class="section" id="garazee">
+    <div class="section-head" data-build="box">
+      <span class="section-no">06</span>
+      <h2>GaraZee</h2>
+      <p>Usaha sampingan: jualan oli dan sparepart untuk semua motor.</p>
+    </div>
+    <div class="garazee" data-build="box">
+      <p class="garazee-lead">
+        Di luar jam kantor, saya menjual oli dan sparepart motor untuk semua merek motor.
+        Yang paling laku tentu merek-merek besar yang sudah dipercaya pengendara:
+      </p>
+      <div class="brand-chips" data-build="box">
+        <span>Motul</span>
+        <span>Shell</span>
+        <span>Yamalube</span>
+        <span>Pertamina</span>
+        <span>Castrol</span>
+        <span>dan merek laris lainnya</span>
+      </div>
+      <p class="garazee-note">
+        Dunia oli ini juga yang mempertemukan saya dengan proyek P.05 — membangun website
+        distributor resmi pelumas Pertamina.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== PENGALAMAN ===== -->
+  <section class="section" id="pengalaman">
+    <div class="section-head" data-build="box">
+      <span class="section-no">07</span>
+      <h2>Experience</h2>
+      <p>2019 sampai sekarang.</p>
+    </div>
+    <ol class="timeline">
+      <li data-build="box">
+        <span class="tl-when">May 2026 — now</span>
+        <div class="tl-body">
+          <h3>IT Inventory Staff</h3>
+          <p class="tl-org">PT Jumpwin Sports Indonesia, Semarang</p>
+          <p>Satu-satunya IT di pabrik garmen kawasan berikat: inventori, jaringan MikroTik, 26 kamera CCTV, dokumen kepabeanan CEISA 4.0 — dan membangun zeerp, ERP yang dipakai semua departemen.</p>
+        </div>
+      </li>
+      <li data-build="box">
+        <span class="tl-when">Feb — Apr 2026</span>
+        <div class="tl-body">
+          <h3>Logistics Administrator</h3>
+          <p class="tl-org">PT Lesso Technology Indonesia</p>
+          <p>Administrasi logistik dan inventori dengan SAP.</p>
+        </div>
+      </li>
+      <li data-build="box">
+        <span class="tl-when">2025</span>
+        <div class="tl-body">
+          <h3>Customer Service Agent → Team Leader / Workforce Management</h3>
+          <p class="tl-org">PT Infomedia Nusantara (Telkom)</p>
+          <p>Menangani 80+ kasus per hari, lalu capacity planning, analisis tren permintaan, dan pemantauan KPI/SLA termasuk AHT dan ART.</p>
+        </div>
+      </li>
+      <li data-build="box">
+        <span class="tl-when">2019 — 2023</span>
+        <div class="tl-body">
+          <h3>S1 Teknik Informatika</h3>
+          <p class="tl-org">Universitas Semarang</p>
+          <p>Cumlaude, IPK 3,80. Skripsi: aplikasi pemesanan katering berbasis Laravel.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== CARA KERJA ===== -->
+  <section class="section" id="cara-kerja">
+    <div class="section-head" data-build="box">
+      <span class="section-no">08</span>
+      <h2>How I work</h2>
+      <p>Satu pola yang berulang di semua sistem yang saya bangun.</p>
+    </div>
+    <ol class="steps">
+      <li data-build="box">
+        <span class="step-no">01</span>
+        <h3>Lihat proses nyata</h3>
+        <p>Turun ke lapangan dan pahami alur manual apa adanya — bukan versi idealnya.</p>
+      </li>
+      <li data-build="box">
+        <span class="step-no">02</span>
+        <h3>Rancang dari yang sederhana</h3>
+        <p>Input manual dulu, rumus seperlunya. Otomatisasi hanya untuk yang benar-benar berulang.</p>
+      </li>
+      <li data-build="box">
+        <span class="step-no">03</span>
+        <h3>Bangun bertahap</h3>
+        <p>Satu menu selesai dan teruji, baru lanjut ke berikutnya. Tidak ada big bang.</p>
+      </li>
+      <li data-build="box">
+        <span class="step-no">04</span>
+        <h3>Uji bersama pengguna</h3>
+        <p>Tiap departemen mencoba perannya sendiri; masukan mereka yang menentukan revisi.</p>
+      </li>
+      <li data-build="box">
+        <span class="step-no">05</span>
+        <h3>Serah terima + panduan</h3>
+        <p>Dokumentasi hidup di dalam aplikasi, bukan hanya di kepala satu orang.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== TENTANG ===== -->
+  <section class="section" id="tentang">
+    <div class="section-head" data-build="box">
+      <span class="section-no">09</span>
+      <h2>About</h2>
+    </div>
+    <div class="about" data-build="type">
+      <p>
+        Saya lulusan S1 Teknik Informatika Universitas Semarang (cumlaude, IPK 3,80) yang
+        berangkat dari customer service dan workforce management di Telkom, lalu logistik
+        dengan SAP, sampai sekarang menjadi satu-satunya IT di pabrik garmen kawasan berikat.
+      </p>
+      <p>
+        Pola yang sama berulang di semua pekerjaan saya: melihat proses manual yang
+        berantakan, lalu mengubahnya jadi sistem yang jelas. Sekarang fokus saya
+        memperdalam Angular frontend — belajar sambil membangun sistem yang benar-benar dipakai.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CATATAN & REKOMENDASI ===== -->
+  <section class="section" id="catatan">
+    <div class="section-head" data-build="box">
+      <span class="section-no">10</span>
+      <h2>Notes &amp; recommendations</h2>
+      <p>Repo dan ilmu baru yang sedang saya pelajari — siapa tahu berguna juga buatmu.</p>
+    </div>
+
+    <h3 class="notes-sub" data-build="box">Repo yang sedang kupelajari</h3>
+    <ul class="repo-list">
+      <li data-build="box">
+        <a href="https://github.com/izmaa23/Trend-tiktok" target="_blank" rel="noopener">izmaa23/Trend-tiktok ↗</a>
+        <p>Efek gestur tangan dengan MediaPipe: jempol ke bawah jadi hujan, finger heart jadi love, rock jadi disco.</p>
+      </li>
+      <li data-build="box">
+        <a href="https://github.com/GedeAnanda/python-handtrack" target="_blank" rel="noopener">GedeAnanda/python-handtrack ↗</a>
+        <p>Retrolens — portal persegi dari dua tangan, filter retro hanya di dalam portalnya.</p>
+      </li>
+      <li data-build="box">
+        <a href="https://github.com/Anton-Ding/partical-interaction" target="_blank" rel="noopener">Anton-Ding/partical-interaction ↗</a>
+        <p>36.000 partikel Three.js yang dikendalikan gerakan tangan lewat kamera.</p>
+      </li>
+      <li data-build="box">
+        <a href="https://github.com/DhvanilPatel/swarm-cursors" target="_blank" rel="noopener">DhvanilPatel/swarm-cursors ↗</a>
+        <p>Ekstensi Swarm Rebuild — inspirasi situs ini: halaman kosong dibangun ulang oleh gerombolan kursor.</p>
+      </li>
+      <li data-build="box">
+        <a href="https://github.com/theaaa-studio/aaa-swarm" target="_blank" rel="noopener">theaaa-studio/aaa-swarm ↗</a>
+        <p>Library vanilla JS untuk menempelkan efek swarm ke situs sendiri.</p>
+      </li>
+    </ul>
+
+    <h3 class="notes-sub" data-build="box">Ilmu baru yang sedang didalami</h3>
+    <ul class="learn-list">
+      <li data-build="box"><strong>GSAP + ScrollTrigger, Lenis, Motion</strong> — lapisan animasi untuk zeerp dan situs ini.</li>
+      <li data-build="box"><strong>Angular signals &amp; standalone components</strong> — pola frontend modern tanpa NgModule.</li>
+      <li data-build="box"><strong>Supabase Row Level Security</strong> — hak akses ditegakkan di database, bukan cuma disembunyikan di UI.</li>
+      <li data-build="box"><strong>MediaPipe HandLandmarker</strong> — 21 titik tangan per frame, cukup ringan untuk laptop biasa.</li>
+      <li data-build="box"><strong>Web Audio API</strong> — suara antarmuka yang disintesis langsung di browser, tanpa file audio.</li>
+    </ul>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section class="section contact" id="kontak">
+    <div class="section-head" data-build="box">
+      <span class="section-no">11</span>
+      <h2>Let&rsquo;s work together</h2>
+      <p>Untuk proyek web, sistem inventori, atau otomasi laporan dengan ruang lingkup yang jelas.</p>
+    </div>
+    <div class="contact-links" data-build="box">
+      <a href="https://github.com/rezipn" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/reziipn" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:reziipn@gmail.com">reziipn@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-build="box">
+  <span class="footer-name">Rezi Palifta</span>
+  <span class="footer-note">© {{ year }} reziipn · Dibangun dengan Angular, dibangun ulang oleh swarm.</span>
+</footer>
