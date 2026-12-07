@@ -10,6 +10,7 @@
     <a href="#pengalaman">Experience</a>
     <a href="#catatan">Notes</a>
     <a href="#kontak">Contact</a>
+    <span class="nav-clock">Semarang · {{ clock() }}</span>
   </nav>
 </header>
 
@@ -32,7 +33,7 @@
   </section>
 
   <!-- ===== SEKARANG / NOW ===== -->
-  <section class="section" id="sekarang">
+  <section class="section" data-build="guide" id="sekarang">
     <div class="section-head" data-build="box">
       <span class="section-no">01</span>
       <h2>Now</h2>
@@ -42,10 +43,6 @@
       <li data-build="box">
         <span class="now-key">Building</span>
         <span class="now-val">zeerp — ERP garmen PT Jumpwin yang kini dipakai lintas departemen, dari pembelian sampai invoice.</span>
-      </li>
-      <li data-build="box">
-        <span class="now-key">Applying</span>
-        <span class="now-val">CPNS 2026 — Pranata Komputer Ahli Pertama, BPS Provinsi Jawa Tengah.</span>
       </li>
       <li data-build="box">
         <span class="now-key">Learning</span>
@@ -62,8 +59,10 @@
     </ul>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== PETA SISTEM (vektor bergerak) ===== -->
-  <section class="section" id="peta">
+  <section class="section" data-build="guide" id="peta">
     <div class="section-head" data-build="box">
       <span class="section-no">02</span>
       <h2>System map</h2>
@@ -99,8 +98,10 @@
     </div>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== LAYANAN ===== -->
-  <section class="section" id="layanan">
+  <section class="section" data-build="guide" id="layanan">
     <div class="section-head" data-build="box">
       <span class="section-no">03</span>
       <h2>What I do</h2>
@@ -174,8 +175,10 @@
     </div>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== SELECTED WORK ===== -->
-  <section class="section" id="kerja">
+  <section class="section" data-build="guide" id="kerja">
     <div class="section-head" data-build="box">
       <span class="section-no">04</span>
       <h2>Selected work</h2>
@@ -194,9 +197,23 @@
         <div><dt>Stack</dt><dd>Angular, Supabase, PostgreSQL, GSAP, ECharts</dd></div>
       </dl>
       <figure class="project-img" data-build="image">
-        <span class="img-placeholder">Dashboard zeerp</span>
+        <img src="projects/zeerp.png" alt="Dashboard zeerp — ringkasan keuangan dan operasional">
         <figcaption>Fig. 01 · dashboard operasional dan keuangan per periode</figcaption>
       </figure>
+      <!-- Strip alur zeerp (Fase 5): kartu ORD-001 melompat dari node ke node.
+           Data rekaan; aria-hidden karena informasinya sudah ada di teks. -->
+      <div class="flow-strip" aria-hidden="true">
+        <span class="flow-node">Pembelian</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Barang Masuk</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Gudang Bahan</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Cutting</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Produksi</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Finishing &amp; QC</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Gudang FG</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Surat Jalan</span><span class="flow-arrow">→</span>
+        <span class="flow-node">Invoice</span>
+        <span class="flow-card">ORD-001</span>
+      </div>
       <ul class="project-points">
         <li>Alur lengkap: Pembelian → Barang Masuk → Gudang Bahan → Cutting → Produksi → Finishing &amp; QC → Gudang FG → Surat Jalan → Invoice.</li>
         <li>9 peran akses per departemen, ditegakkan di level database dengan Row Level Security.</li>
@@ -217,9 +234,16 @@
         <div><dt>Stack</dt><dd>Angular, Supabase Auth, Reactive Forms</dd></div>
       </dl>
       <figure class="project-img" data-build="image">
-        <span class="img-placeholder">Dashboard Nestly</span>
+        <img src="projects/nestly.png" alt="Nestly — aplikasi tabungan dan anggaran pasangan">
         <figcaption>Fig. 02 · ringkasan per orang dan progres target</figcaption>
       </figure>
+      <!-- Strip tabungan Nestly (Fase 5): bar target terisi berulang.
+           Data rekaan; aria-hidden karena informasinya sudah ada di teks. -->
+      <div class="save-strip" aria-hidden="true">
+        <div class="save-head"><span>Tabungan · Rp5.000.000</span><span class="save-pct">72%</span></div>
+        <div class="save-bar"><span class="save-fill"></span></div>
+        <div class="save-foot"><span>Terkumpul Rp3.600.000</span><span>Target 72%</span></div>
+      </div>
       <ul class="project-points">
         <li>Login email + password dengan route guard dan RLS di semua tabel.</li>
         <li>Live di GitHub Pages dan dipakai setiap hari di HP.</li>
@@ -238,7 +262,7 @@
         <div><dt>Stack</dt><dd>Angular, localStorage, print CSS</dd></div>
       </dl>
       <figure class="project-img" data-build="image">
-        <span class="img-placeholder">Editor NotaZee</span>
+        <img src="projects/notazee.png" alt="Editor NotaZee — pembuat nota dan invoice">
         <figcaption>Fig. 03 · editor nota lebar penuh dengan pratinjau cetak</figcaption>
       </figure>
       <ul class="project-points">
@@ -274,7 +298,7 @@
         <div><dt>Stack</dt><dd>Website company profile</dd></div>
       </dl>
       <figure class="project-img" data-build="image">
-        <span class="img-placeholder">gunungmasindahpt.com</span>
+        <img src="projects/gunungmas.png" alt="Website PT Gunung Mas Indah — distributor resmi pelumas Pertamina">
         <figcaption>Fig. 04 · halaman utama distributor oli Pertamina</figcaption>
       </figure>
       <ul class="project-points">
@@ -284,8 +308,10 @@
     </article>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== ANGKA ===== -->
-  <section class="section" id="angka">
+  <section class="section" data-build="guide" id="angka">
     <div class="section-head" data-build="box">
       <span class="section-no">05</span>
       <h2>By the numbers</h2>
@@ -311,8 +337,10 @@
     </div>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== GARAZEE ===== -->
-  <section class="section" id="garazee">
+  <section class="section" data-build="guide" id="garazee">
     <div class="section-head" data-build="box">
       <span class="section-no">06</span>
       <h2>GaraZee</h2>
@@ -338,8 +366,10 @@
     </div>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== PENGALAMAN ===== -->
-  <section class="section" id="pengalaman">
+  <section class="section" data-build="guide" id="pengalaman">
     <div class="section-head" data-build="box">
       <span class="section-no">07</span>
       <h2>Experience</h2>
@@ -381,8 +411,10 @@
     </ol>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== CARA KERJA ===== -->
-  <section class="section" id="cara-kerja">
+  <section class="section" data-build="guide" id="cara-kerja">
     <div class="section-head" data-build="box">
       <span class="section-no">08</span>
       <h2>How I work</h2>
@@ -417,8 +449,10 @@
     </ol>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== TENTANG ===== -->
-  <section class="section" id="tentang">
+  <section class="section" data-build="guide" id="tentang">
     <div class="section-head" data-build="box">
       <span class="section-no">09</span>
       <h2>About</h2>
@@ -437,8 +471,10 @@
     </div>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== CATATAN & REKOMENDASI ===== -->
-  <section class="section" id="catatan">
+  <section class="section" data-build="guide" id="catatan">
     <div class="section-head" data-build="box">
       <span class="section-no">10</span>
       <h2>Notes &amp; recommendations</h2>
@@ -479,8 +515,10 @@
     </ul>
   </section>
 
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
+
   <!-- ===== KONTAK ===== -->
-  <section class="section contact" id="kontak">
+  <section class="section contact" data-build="guide" id="kontak">
     <div class="section-head" data-build="box">
       <span class="section-no">11</span>
       <h2>Let&rsquo;s work together</h2>
@@ -492,6 +530,8 @@
       <a href="mailto:reziipn@gmail.com">reziipn@gmail.com</a>
     </div>
   </section>
+
+  <div class="section-divider" data-build="line" aria-hidden="true"></div>
 </main>
 
 <footer class="footer" data-build="box">

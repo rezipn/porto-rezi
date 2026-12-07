@@ -8,10 +8,12 @@
   <meta name="description" content="Rezi Palifta Nadaredo — IT Inventory Staff di PT Jumpwin Sports Indonesia. Membangun sistem web dan ERP garmen dengan Angular dan Supabase.">
   <script>
     // Terapkan tema tersimpan sebelum cat pertama agar tidak berkedip.
+    // Kunjungan pertama (tanpa pilihan tersimpan) memakai gelap.
     try {
       var t = localStorage.getItem('porto-theme');
       if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-    } catch (e) { /* abaikan */ }
+      else document.documentElement.dataset.theme = 'dark';
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

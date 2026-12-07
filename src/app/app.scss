@@ -37,6 +37,7 @@ main {
   nav {
     display: flex;
     gap: 28px;
+    align-items: center;
 
     a {
       font-family: var(--mono);
@@ -47,6 +48,15 @@ main {
       color: var(--ink-2);
 
       &:hover { color: var(--ink); }
+    }
+
+    .nav-clock {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
   }
 }
@@ -97,7 +107,14 @@ main {
 /* ----- Section umum ----- */
 .section {
   padding: 72px 0;
-  border-bottom: 1px solid var(--line);
+  /* Tanpa border-bottom: pemisah antar-section adalah .section-divider
+     yang digambar kursor (data-build="line"). */
+}
+
+/* Pembatas antar-section: garis 1px yang digambar pena saat build. */
+.section-divider {
+  height: 1px;
+  background: var(--line);
 }
 
 .section-head {
@@ -156,6 +173,18 @@ main {
   .map-labels .small {
     font-size: 10px;
     fill: var(--ink-3);
+  }
+
+  /* Paket Fase 5: titik kecil warna ink yang berjalan di jalur. */
+  .map-packet {
+    fill: var(--ink);
+    pointer-events: none;
+  }
+
+  /* Node bisa di-hover: mengirim satu paket langsung (Fase 5). */
+  .map-nodes rect,
+  .map-labels text {
+    cursor: pointer;
   }
 }
 
@@ -314,6 +343,103 @@ main {
       font-size: 11px;
       color: var(--ink-3);
       margin-top: 10px;
+    }
+  }
+
+  /* ----- Strip animasi Fase 5 (di bawah gambar, aria-hidden) ----- */
+  /* Alur zeerp (P.01): node-node 1px + kartu ORD-001 yang melompat. */
+  .flow-strip {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 0 6px;
+    margin: 0 0 24px;
+    border-top: 1px dashed var(--line-2);
+
+    .flow-node {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      border: 1px solid var(--line-2);
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* Tersembunyi sampai animasi mulai / strip di-settle statis (opacity 1). */
+    .flow-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--bg);
+      background: var(--ink);
+      border-radius: 4px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+
+  /* Tabungan Nestly (P.02): bar target yang terisi berulang. */
+  .save-strip {
+    margin: 0 0 24px;
+    border-top: 1px dashed var(--line-2);
+    padding-top: 18px;
+
+    .save-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+
+    .save-pct {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .save-bar {
+      height: 10px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    /* Keadaan statis (tanpa JS / reduced-motion): terisi 72%. */
+    .save-fill {
+      display: block;
+      height: 100%;
+      width: 72%;
+      background: var(--ink);
+    }
+
+    .save-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 8px;
     }
   }
 
@@ -634,9 +760,14 @@ main {
   .now-list li, .timeline li { grid-template-columns: 1fr; gap: 8px; }
 }
 
+@media (max-width: 640px) {
+  .nav .nav-clock { display: none; }
+}
+
 @media (max-width: 560px) {
   .cards { grid-template-columns: 1fr; }
   .hero { padding: 64px 0 48px; }
   .section { padding: 48px 0; }
   .nav nav { gap: 16px; }
+  .project .flow-node { padding: 5px 8px; font-size: 10px; }
 }

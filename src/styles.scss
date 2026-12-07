@@ -50,6 +50,25 @@ a { color: inherit; }
 body.swarm-armed [data-build] { opacity: 0; }
 body.swarm-armed [data-build].built { opacity: 1; }
 
+/* ===== Penggaris ala Figma (Fase 3): strip 22px di atas + nav menempel di bawahnya.
+   Kelas ditambah di init() (saat gerbang masih menutupi) agar tidak ada lompatan
+   layout saat gerbang dibuka; tetap ada setelah Skip karena penggaris tetap tampil. */
+body.swarm-rulers { padding-top: 22px; }
+body.swarm-rulers .nav { top: 22px; }
+
+/* Garis panduan section: 1px di tepi atas section, dari x=0 ke tepi kanannya. */
+.swarm-guide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* ===== Bar kontrol melayang (Building % · Menu · Skip · Sound · Swarm · Theme) ===== */
 #swarm-bar {
   position: fixed;
@@ -122,10 +141,48 @@ body.swarm-armed [data-build].built { opacity: 1; }
     animation-name: bar-in-mobile;
   }
 
+  /* Target sentuh ≥44px agar Skip dkk. mudah ditekan; bar tetap bisa di-scroll. */
+  #swarm-bar button {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
   @keyframes bar-in-mobile {
     from { opacity: 0; transform: translate(50%, 18px) scale(0.95); }
     to { opacity: 1; transform: translateX(50%); }
   }
+
+  /* Penggaris 14px di HP: ruang nav menyesuaikan. */
+  body.swarm-rulers { padding-top: 14px; }
+  body.swarm-rulers .nav { top: 14px; }
+
+  /* Gerbang di HP: tombol menumpuk vertikal, selebar layar, target sentuh ≥44px. */
+  .gate-heading { margin: 20px 0 24px; }
+  .gate-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .gate-btn-primary {
+    min-height: 44px;
+    width: 100%;
+    text-align: center;
+  }
+  .gate-btn-link {
+    min-height: 44px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Layar sangat sempit: label sudut mengecil (boleh membungkus ke dua baris). */
+  .gate-top { font-size: 10px; letter-spacing: 0.1em; }
+}
+
+@media (max-height: 500px) {
+  /* Layar pendek (mis. HP landscape): counter mengecil agar tombol tetap muat. */
+  .gate-count { font-size: clamp(56px, 14vh, 120px); }
+  .gate-heading { margin: 12px 0 16px; }
 }
 
 /* ===== Menu Ctrl+K ===== */
@@ -191,7 +248,7 @@ body.swarm-armed [data-build].built { opacity: 1; }
   color: var(--bg);
 }
 
-/* ===== Gerbang masuk ala sharjeelafzaal.com: ring kursor + hitungan 100 ===== */
+/* ===== Gerbang masuk ala sharjeelafzaal.com: kelompok kursor melayang + hitungan 000–100 ===== */
 body.swarm-gated { overflow: hidden; }
 
 #swarm-gate {
@@ -208,7 +265,8 @@ body.swarm-gated { overflow: hidden; }
 .gate-top {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.14em;
@@ -218,11 +276,10 @@ body.swarm-gated { overflow: hidden; }
 .gate-main {
   margin-top: auto;
   margin-bottom: auto;
-  padding-top: 120px; /* ruang untuk ring kursor di kiri atas */
 }
 
 .gate-count {
-  font-size: clamp(120px, 22vw, 260px);
+  font-size: clamp(84px, 24vw, 260px);
   line-height: 0.95;
   font-weight: 600;
   letter-spacing: -0.04em;

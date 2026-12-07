@@ -21,7 +21,7 @@ export class ThemeService {
     } catch {
       /* abaikan */
     }
-    return 'light';
+    return 'dark'; // kunjungan pertama: gelap (#0a0a0a)
   }
 
   private apply(): void {
