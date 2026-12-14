@@ -1,7 +1,14 @@
-# Rezi Palifta — Portfolio
+# porto-rezi
 
-**BUILDING SYSTEMS THAT MOVE**<br>
-**TURNING COMPLEXITY INTO CLARITY**
+Portfolio utama Rezi Palifta Nadaredo — React + TypeScript + Vite, GSAP, Lenis.
+Live: https://rezipn.github.io/porto-rezi/
 
-Dark animated portfolio built with Angular — Rezi Palifta, IT Inventory, Data & Angular Frontend based in Semarang, Indonesia.
-![Rezi Palifta](./public/rezi.png)
+Gambar proyek di-hosting dari repo porto-rezi-ms (https://rezipn.github.io/porto-rezi-ms/projects/).
+
+## Develop
+
+```bash
+npm install
+npm run dev
+npm run build
+```
