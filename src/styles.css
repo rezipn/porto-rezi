@@ -1332,3 +1332,11 @@ html[data-theme='light'] .footer__logo { color: #002a3d; }
 .hero--offscreen .hero__ambient::before,
 .hero--offscreen .hero__ambient::after { animation-play-state: paused; }
 .hero__ascii { contain: strict; }
+
+/* Kartu Archive span lebar: visual lebih tinggi + crop ke KPI/grafik, bukan header saja */
+@media (min-width: 1024px) {
+  .project-card--span2 .project-card__visual,
+  .project-card--span3 .project-card__visual { height: clamp(340px, 34vw, 540px); }
+  .project-card--span2 .project-card__visual img,
+  .project-card--span3 .project-card__visual img { object-position: 50% 38% !important; }
+}
