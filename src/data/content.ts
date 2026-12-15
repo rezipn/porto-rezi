@@ -316,7 +316,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#f2d8a7',
-    image: 'https://rezipn.github.io/porto-rezi-ms/projects/dribbble-ecommerce-dashboard.webp?v=2',
+    image: 'https://rezipn.github.io/porto-rezi-ms/projects/dribbble-ecommerce-dashboard.svg',
     imagePosition: '50% 42%',
     link: 'https://dribbble.com/shots/23644489-E-commerce-Dashboard-Design',
   },

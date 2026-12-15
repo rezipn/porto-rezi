@@ -3,7 +3,6 @@ import { finePointer, prefersReducedMotion } from '../lib/motion';
 import gsap from 'gsap';
 import { projects, type Category, type Project } from '../data/content';
 import ProjectDrawer from './ProjectDrawer';
-import ZeeShopDashboard from './ZeeShopDashboard';
 
 const FILTERS: Array<'All' | Category> = [
   'All',
@@ -118,10 +117,8 @@ export default function Archive() {
               data-cursor-color={p.tint}
               aria-label={`Open details for ${p.title}`}
             >
-              <span className={`project-card__visual${p.id === 'dribbble-ecommerce-dashboard' ? ' project-card__visual--zee' : ''}`} style={{ background: p.tint }}>
-                {p.id === 'dribbble-ecommerce-dashboard' ? (
-                  <ZeeShopDashboard />
-                ) : p.image ? (
+              <span className="project-card__visual" style={{ background: p.tint }}>
+                {p.image ? (
                   <img src={p.image} alt={p.title} loading="lazy" style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined} />
                 ) : (
                   <span>{p.title.split('—')[0].trim()}</span>

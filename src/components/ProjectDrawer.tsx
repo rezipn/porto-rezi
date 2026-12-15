@@ -1,6 +1,5 @@
 import type { Project } from '../data/content';
 import Drawer from './Drawer';
-import ZeeShopDashboard from './ZeeShopDashboard';
 
 interface Props {
   project: Project | null;
@@ -19,13 +18,11 @@ export default function ProjectDrawer({ project, onClose }: Props) {
           </p>
           <h3 className="drawer__title reader__title">{project.title}</h3>
           <div
-            className={`drawer__visual${project.id === 'dribbble-ecommerce-dashboard' ? ' drawer__visual--zee' : ''}`}
+            className="drawer__visual"
             style={{ background: project.tint }}
             aria-hidden="true"
           >
-            {project.id === 'dribbble-ecommerce-dashboard' ? (
-              <ZeeShopDashboard />
-            ) : project.image ? (
+            {project.image ? (
               <img src={project.image} alt={project.title} style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined} />
             ) : (
               <span>{project.title.split('—')[0].trim()}</span>
