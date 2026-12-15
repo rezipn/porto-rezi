@@ -101,17 +101,17 @@ export default function Selected() {
       <article
         className="case-card"
         data-reveal
-        data-cursor="View the ERP"
+        data-cursor="Open showcase"
         data-cursor-color="#c4e7ac"
         data-preview-title="zeerp"
         data-preview-meta="Garment Production ERP"
         data-preview-tint="#c4e7ac"
         data-preview-image={zeerp.image}
-        onClick={() => setOpen(true)}
+        onClick={() => { window.location.href = 'https://rezipn.github.io/zeerp-showcase/'; }}
         tabIndex={0}
         role="button"
-        aria-label="Open zeerp case study details"
-        onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}
+        aria-label="Open zeerp showcase"
+        onKeyDown={(e) => e.key === 'Enter' && (window.location.href = 'https://rezipn.github.io/zeerp-showcase/')}
       >
         <div className="case-card__meta">
           <span>{zeerp.client}</span>
@@ -126,7 +126,7 @@ export default function Selected() {
           ))}
         </ul>
         <ZeerpCollage />
-        <span className="case-card__more">View the case study ↗</span>
+        <span className="case-card__more">Open zeerp showcase ↗</span>
       </article>
 
       <div className="strip-head" data-reveal>
@@ -220,7 +220,7 @@ export default function Selected() {
 
         <div className="drawer__actions">
           <a className="btn btn--primary" href={zeerp.link} target="_blank" rel="noreferrer">
-            Visit zeerp ↗
+            Open zeerp showcase ↗
           </a>
           <a
             className="btn btn--ghost"

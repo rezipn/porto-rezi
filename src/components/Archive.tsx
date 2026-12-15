@@ -111,11 +111,11 @@ export default function Archive() {
               type="button"
               className={`project-card${spanClass}`}
               data-reveal
-              onClick={() => setDetail(p)}
+              onClick={() => p.id === 'zeerp' ? (window.location.href = 'https://rezipn.github.io/zeerp-showcase/') : setDetail(p)}
               onMouseEnter={(e) => { setHoverIdx(i); setGridHover(true); movePreview(e.clientX, e.clientY); }}
-              data-cursor={p.link?.includes('dribbble') ? 'View design' : 'View project'}
+              data-cursor={p.id === 'zeerp' ? 'Open showcase' : p.link?.includes('dribbble') ? 'View design' : 'View project'}
               data-cursor-color={p.tint}
-              aria-label={`Open details for ${p.title}`}
+              aria-label={p.id === 'zeerp' ? 'Open zeerp showcase' : `Open details for ${p.title}`}
             >
               <span className="project-card__visual" style={{ background: p.tint }}>
                 {p.image ? (
