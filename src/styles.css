@@ -115,6 +115,7 @@ sup { font-size: 0.62em; }
   background: var(--teal); color: #f2f2f0;
   padding: 96px var(--pad) 110px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   animation: overlayIn 0.55s var(--ease);
 }
 @keyframes overlayIn { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -355,6 +356,7 @@ html[data-theme='dark'] .filters__btn.is-active { background: var(--lime); color
 .drawer {
   position: absolute; top: 0; right: 0; height: 100%;
   width: min(640px, 94vw); overflow-y: auto;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
   background: var(--bg); color: var(--ink);
   padding: 84px clamp(24px, 5vw, 52px) 56px;
   animation: drawerIn 0.55s var(--ease);

@@ -30,6 +30,7 @@ export default function Drawer({ open, onClose, label, children }: Props) {
     <div className="drawer-backdrop" onClick={onClose}>
       <aside
         className="drawer"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-label={label}

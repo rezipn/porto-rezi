@@ -55,7 +55,7 @@ export default function MenuOverlay({ open, onClose }: Props) {
   };
 
   return (
-    <div className={`menu-overlay${closing ? ' is-closing' : ''}${leaving ? ' is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="Menu">
+    <div className={`menu-overlay${closing ? ' is-closing' : ''}${leaving ? ' is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
       <div className="menu-overlay__top">
         <Logo className="menu-overlay__logo" />
         <p className="menu-overlay__status">
