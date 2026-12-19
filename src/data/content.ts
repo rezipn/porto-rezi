@@ -61,6 +61,20 @@ export const projects: Project[] = [
     link: 'https://rezipn.github.io/zeetendance/',
   },
   {
+    id: 'zeecrm',
+    title: 'ZeeCRM — Customer Journeys & Cases',
+    client: 'Portfolio project',
+    category: 'Web App & ERP',
+    year: '2026',
+    summary:
+      'A glassmorphism CRM in Rust and WebAssembly: a product landing page, customer journey flow board, leads, opportunities pipeline, cases with SLA, calendar follow-ups, reports, and quotes — every button connected with dummy CRUD, staggered animations, and a responsive three-screen mobile flow.',
+    role: 'Frontend & UI developer',
+    stack: ['Rust', 'Leptos', 'WebAssembly'],
+    tint: '#c7d2fe',
+    image: 'https://rezipn.github.io/porto-rezi-ms/projects/zeecrm.svg',
+    link: 'https://rezipn.github.io/zeecrm/',
+  },
+  {
     id: 'zeeplace',
     title: 'ZeePlace — Interactive 3D Game',
     client: 'Personal project',
