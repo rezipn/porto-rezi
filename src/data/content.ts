@@ -61,6 +61,20 @@ export const projects: Project[] = [
     link: 'https://rezipn.github.io/zeetendance/',
   },
   {
+    id: 'codekita',
+    title: 'Codekita — Web-to-Print E-commerce',
+    client: 'Client demo',
+    category: 'Web App & ERP',
+    year: '2026',
+    summary:
+      'A web-to-print e-commerce demo with multi-city catalogues, price configurator, design upload, QRIS checkout simulation, order tracking, admin dashboard, and audit history for up to 10 admins. Dummy data.',
+    role: 'Full-stack & UI developer',
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL'],
+    tint: '#bbf1d2',
+    image: 'https://rezipn.github.io/porto-rezi-ms/projects/codekita.svg',
+    link: 'https://rezipn.github.io/gajahprint/',
+  },
+  {
     id: 'zeecrm',
     title: 'ZeeCRM — Customer Journeys & Cases',
     client: 'Portfolio project',
