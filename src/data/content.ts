@@ -75,6 +75,20 @@ export const projects: Project[] = [
     link: 'https://rezipn.github.io/gajahprint/',
   },
   {
+    id: 'lp-codekita',
+    title: 'Codekita Landing — Print Catalogue, Semarang & Solo',
+    client: 'Client demo',
+    category: 'Web App & ERP',
+    year: '2026',
+    summary:
+      'A landing page with a full print catalogue: 59 products with per-city prices and availability status (available, sold out, coming soon) for Semarang and Solo, an admin catalogue editor with product image upload, and a WhatsApp chat bubble that routes customers to the admin of their city. Animated throughout; dummy data stored locally in the browser.',
+    role: 'Frontend & UI developer',
+    stack: ['React', 'TypeScript', 'Vite'],
+    tint: '#d9e6b8',
+    image: 'https://rezipn.github.io/porto-rezi-ms/projects/lp-codekita.svg',
+    link: 'https://rezipn.github.io/lp-codekita/',
+  },
+  {
     id: 'zeecrm',
     title: 'ZeeCRM — Customer Journeys & Cases',
     client: 'Portfolio project',
