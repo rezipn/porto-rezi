@@ -22,6 +22,7 @@ export default function App() {
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(() => !prefersReducedMotion());
+  const [loaderMounted, setLoaderMounted] = useState(() => !prefersReducedMotion());
   const lenisRef = useRef<Lenis | null>(null);
   const fadeRef = useRef<HTMLDivElement>(null);
   const wipeRef = useRef<HTMLDivElement>(null);
@@ -269,7 +270,12 @@ export default function App() {
 
   return (
     <>
-      {loading && <Loader onDone={() => setLoading(false)} />}
+      {loaderMounted && (
+        <Loader
+          onReveal={() => setLoading(false)}
+          onDone={() => setLoaderMounted(false)}
+        />
+      )}
       <div ref={fadeRef} className="nav-fade" aria-hidden="true" />
       <div ref={wipeRef} className="nav-wipe" aria-hidden="true" />
       <Cursor />

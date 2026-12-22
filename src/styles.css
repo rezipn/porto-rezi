@@ -1343,3 +1343,78 @@ html[data-theme='light'] .footer__logo { color: #002a3d; }
   .project-card--span3 .project-card__visual img { object-position: 50% 42% !important; }
 }
 
+/* ===== Loader ala mschristensen (menggantikan loader gelap lama) =====
+   Latar terang, nama di atas, gambar proyek berganti ukuran di tengah,
+   persen di bawah, bidang hijau naik menggelap, lalu meluncur ke atas. */
+.loader {
+  background: #f2f2f0; color: #0a201c;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; animation: none;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.loader--exit { transform: translateY(-101%); }
+.loader__fill { background: #b9e2ae; will-change: transform, background; }
+.loader__inner {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.7s var(--ease);
+}
+.loader--exit .loader__inner { transform: translateY(10svh); opacity: 0.3; }
+.loader__name {
+  text-align: center; margin-bottom: clamp(28px, 5svh, 52px);
+  animation: loaderNameIn 0.9s var(--ease) both;
+}
+@keyframes loaderNameIn {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.loader__person {
+  margin: 0; font-size: clamp(20px, 2.6vw, 30px); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.15; transition: color 0.45s var(--ease);
+}
+.loader__role {
+  margin: 7px 0 0; font-size: clamp(13px, 1.5vw, 16px);
+  letter-spacing: -0.01em; transition: color 0.45s var(--ease);
+}
+.loader__window {
+  position: relative; overflow: hidden; border-radius: 4px; background: #dfe8dc;
+  box-shadow: 0 30px 80px rgba(6, 35, 31, 0.22);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width, height;
+}
+/* Urutan bentuk jendela gambar: portrait kecil -> lebar besar -> sedang
+   -> kotak -> lebar -> lebar final, seperti referensi. */
+.loader__window--s0 { width: min(290px, 62vw); height: min(386px, 82vw, 50svh); }
+.loader__window--s1 { width: min(780px, 88vw); height: min(488px, 55vw, 50svh); }
+.loader__window--s2 { width: min(540px, 84vw); height: min(405px, 63vw, 50svh); }
+.loader__window--s3 { width: min(400px, 72vw); height: min(400px, 72vw, 50svh); }
+.loader__window--s4 { width: min(700px, 88vw); height: min(438px, 55vw, 50svh); }
+.loader__window--s5 { width: min(840px, 90vw); height: min(473px, 51vw, 52svh); }
+.loader__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 42%; display: block;
+  opacity: 0; transform: scale(1.08); filter: blur(10px); animation: none;
+  transition: opacity 0.6s var(--ease), transform 0.95s var(--ease),
+    filter 0.6s var(--ease);
+}
+.loader__img.is-active { opacity: 1; transform: scale(1); filter: blur(0); }
+.loader__pct {
+  margin: clamp(26px, 4.5svh, 44px) 0 0; font-size: 14px; font-weight: 500;
+  font-variant-numeric: tabular-nums; transition: color 0.45s var(--ease);
+}
+@media (max-width: 640px) {
+  .loader__name { margin-bottom: 24px; }
+  .loader__pct { margin-top: 22px; }
+  .loader__window--s0 { height: min(386px, 82vw, 44svh); }
+  .loader__window--s1 { height: min(488px, 55vw, 44svh); }
+  .loader__window--s2 { height: min(405px, 63vw, 44svh); }
+  .loader__window--s3 { height: min(400px, 72vw, 44svh); }
+  .loader__window--s4 { height: min(438px, 55vw, 44svh); }
+  .loader__window--s5 { height: min(473px, 51vw, 44svh); }
+}
+
+/* Cursor lerp satu rAF (ala zeerp-showcase): fade ribbon via opacity,
+   posisi dot/ring/preview murni transform dari loop. */
+.cursor-ribbon { transition: opacity 0.25s var(--ease); }
+.cursor-dot, .cursor-ring { opacity: 0; }

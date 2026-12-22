@@ -2,22 +2,26 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { finePointer, prefersReducedMotion } from '../lib/motion';
 
-interface Point { x: number; y: number; width: number; born: number; }
+interface Point { x: number; y: number; }
 
 const MAGNETIC = '.hero__cta .btn, .menu-pill, .drawer__actions .btn, .drawer__close';
 const INTERACTIVE = '[data-cursor], a, button, [role="button"]';
 const TEXT_FIELD = 'input, textarea, select, [contenteditable="true"]';
 
 /**
- * Sistem cursor premium (desktop pointer halus saja):
- * titik tengah kecil yang nyaris instan + ring follower berinersia halus
- * (GSAP quickTo), ribbon lime tebal ala coretan marker sebagai bintang
- * utama (jejak memanjang, ekor menipis/memudar ~1,4 detik), tag label
- * miring mengikuti arah gerak saat hover
- * elemen berlabel, preview proyek melayang mengikuti cursor di kartu
- * Selected, dan magnetic attraction pada CTA hero / pill Menu / tombol
- * drawer. Semua visual pointer-events:none sehingga klik native tetap
- * presisi; cursor native disembunyikan kecuali di field teks.
+ * Sistem cursor premium (desktop pointer halus saja), gerakannya
+ * disamakan dengan zeerp-showcase agar smooth dan tidak patah:
+ * SATU loop requestAnimationFrame, semua posisi di-lerp frame-rate
+ * independent (kepala/dot + ribbon rate ~19/dtk setara lerp 0,27@60fps
+ * showcase, ekor ribbon chain-lag 0,30@60fps per titik, ring dan
+ * preview lebih lambat berinersia, rotasi label/preview dan tarikan
+ * magnetic juga lerp di loop yang sama). Tidak ada tween baru per
+ * mousemove, jadi tidak ada jitter saat event datang beruntun.
+ * Hover state tetap: ring membesar di link/tombol, pill label miring
+ * mengikuti arah gerak di elemen berlabel, ribbon hilang di elemen
+ * klik biasa, preview proyek melayang di kartu Selected, magnetic
+ * pada CTA hero / pill Menu / tombol drawer. Semua visual
+ * pointer-events:none; cursor native disembunyikan kecuali field teks.
  * Mati total di touch device dan saat prefers-reduced-motion.
  */
 export default function Cursor() {
@@ -46,33 +50,29 @@ export default function Cursor() {
 
     document.documentElement.classList.add('has-custom-cursor');
 
-    // DPR dibatasi 1,25: ribbon difference full-screen jauh lebih ringan,
-    // tepi coretan marker tetap halus.
+    // DPR dibatasi 1,25: ribbon difference full-screen jauh lebih ringan.
     const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     const resize = () => {
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
     };
     resize();
     window.addEventListener('resize', resize);
 
-    // Posisi awal di luar layar, muncul halus pada gerakan pertama.
-    gsap.set([dot, ring], { x: -100, y: -100, xPercent: -50, yPercent: -50, autoAlpha: 0 });
-    gsap.set(preview, { x: -400, y: -400, yPercent: -50 });
-
-    // Titik nyaris mengikuti pointer persis; ring tertinggal dengan inersia;
-    // preview paling lambat agar terasa melayang. Transform saja.
-    const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
-    const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
-    const ringX = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3.out' });
-    const ringY = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3.out' });
-    const previewX = gsap.quickTo(preview, 'x', { duration: 0.55, ease: 'power3.out' });
-    const previewY = gsap.quickTo(preview, 'y', { duration: 0.55, ease: 'power3.out' });
-
-    let tx = -100, ty = -100, rx = -100, ry = -100, pvx = 0, prevTx = -100;
-    let points: Point[] = [];
-    let ribbonDirty = false;
+    // Target pointer + posisi hasil lerp untuk tiap elemen.
+    let tx = -100, ty = -100;
+    const head = { x: -100, y: -100 }; // dot + kepala ribbon
+    const ringPos = { x: -100, y: -100 };
+    const previewPos = { x: -400, y: -400 };
+    const previewTgt = { x: -400, y: -400 };
+    let ringRot = 0, previewRot = 0;
+    let labelOn = false;
     let visible = false;
+    let trail: Point[] = [];
+    let smoothWidth = 11;
+    let ribbonDirty = false;
     // Hover link/tombol/nav/CTA (bukan kartu proyek): ribbon memudar
     // hilang ala mschristensen, tersisa ring indikator klik yang bersih.
     let ribbonSuppressed = false;
@@ -82,7 +82,7 @@ export default function Cursor() {
         window.clearTimeout(ribbonShowTimer);
         if (ribbonSuppressed) return;
         ribbonSuppressed = true;
-        gsap.to(canvas, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        canvas.style.opacity = '0';
       } else {
         if (!ribbonSuppressed) return;
         // Jeda singkat sebelum muncul lagi agar berpindah antar link
@@ -90,9 +90,8 @@ export default function Cursor() {
         window.clearTimeout(ribbonShowTimer);
         ribbonShowTimer = window.setTimeout(() => {
           ribbonSuppressed = false;
-          points = [];
-          rx = tx; ry = ty;
-          gsap.to(canvas, { opacity: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+          trail = [{ x: head.x, y: head.y }];
+          canvas.style.opacity = '1';
         }, 90);
       }
     };
@@ -105,110 +104,18 @@ export default function Cursor() {
       return dark ? '#aede7a' : '#4e8f3a';
     };
 
-    // Ribbon lime ala coretan marker basah (mschristensen): SATU poligon
-    // kontinu, bukan segmen-segmen terpisah. Spine dihaluskan Catmull-Rom,
-    // lalu di-offset kiri/kanan mengikuti normal tangen; seluruh pita diisi
-    // satu warna solid dengan alpha konstan sehingga tidak ada ruas/titik
-    // sambungan. Taper hanya dari lebar yang mengecil ke ekor (fade visual),
-    // bukan alpha per segmen. Kepala mengikuti pointer dengan smoothing
-    // eksponensial frame-rate independent: cepat, tidak kaku, tanpa lag.
-    const RIBBON_LIFE = 1300;
-    let smoothWidth = 11;
-    let lastT = performance.now();
-    const ribbonTick = () => {
-      const now = performance.now();
-      const dt = Math.min(0.05, (now - lastT) / 1000);
-      lastT = now;
-      const px = rx, py = ry;
-      const k = 1 - Math.exp(-dt * 20);
-      rx += (tx - rx) * k;
-      ry += (ty - ry) * k;
-      const step = Math.hypot(rx - px, ry - py);
-      const speed = dt > 0 ? step / dt : 0;
-      const targetWidth = Math.max(10, Math.min(16, 10 + speed * 0.004));
-      smoothWidth += (targetWidth - smoothWidth) * (1 - Math.exp(-dt * 8));
-      const head = points[points.length - 1];
-      if (visible && !ribbonSuppressed && (!head || Math.hypot(rx - head.x, ry - head.y) > 2)) {
-        points.push({ x: rx, y: ry, width: smoothWidth, born: now });
-        if (points.length > 150) points.splice(0, points.length - 150);
-      } else if (head && visible && !ribbonSuppressed) {
-        head.x = rx; head.y = ry; head.width = smoothWidth; head.born = now;
-      }
-      points = points.filter((p) => now - p.born < RIBBON_LIFE);
-      if (points.length < 2 && !ribbonDirty) return;
-      ribbonDirty = points.length >= 2;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (points.length < 2) return;
-      // Resample spine dengan Catmull-Rom: kurva mulus melewati semua titik.
-      interface Sample { x: number; y: number; w: number; }
-      const samples: Sample[] = [];
-      const widthAt = (p: Point) => {
-        const age = Math.min(1, (now - p.born) / RIBBON_LIFE);
-        return Math.max(0.4, p.width * Math.pow(1 - age, 0.55));
-      };
-      for (let i = 0; i < points.length - 1; i++) {
-        const p0 = points[Math.max(0, i - 1)], p1 = points[i];
-        const p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
-        const w1 = widthAt(p1), w2 = widthAt(p2);
-        const subdiv = 3; // cukup mulus, alokasi per frame jauh lebih sedikit
-        for (let j = 0; j < subdiv; j++) {
-          const t = j / subdiv, t2 = t * t, t3 = t2 * t;
-          samples.push({
-            x: 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
-            y: 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3),
-            w: w1 + (w2 - w1) * t,
-          });
-        }
-      }
-      const last = points[points.length - 1];
-      samples.push({ x: last.x, y: last.y, w: widthAt(last) });
-      // Offset kiri/kanan sepanjang normal; satu path poligon tertutup.
-      const left: { x: number; y: number }[] = [];
-      const right: { x: number; y: number }[] = [];
-      for (let i = 0; i < samples.length; i++) {
-        const a = samples[Math.max(0, i - 1)], b = samples[Math.min(samples.length - 1, i + 1)];
-        let nx = -(b.y - a.y), ny = b.x - a.x;
-        const len = Math.hypot(nx, ny) || 1;
-        nx /= len; ny /= len;
-        const half = samples[i].w / 2;
-        left.push({ x: samples[i].x + nx * half, y: samples[i].y + ny * half });
-        right.push({ x: samples[i].x - nx * half, y: samples[i].y - ny * half });
-      }
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.globalAlpha = 1;
-      // Difference: #b4ff99 di atas teal #06231f = lime #aedc7a;
-      // di atas teks putih = ungu gelap #4b0066; di gambar terbalik.
-      ctx.fillStyle = '#b4ff99';
-      ctx.beginPath();
-      ctx.moveTo(left[0].x, left[0].y);
-      for (let i = 1; i < left.length; i++) ctx.lineTo(left[i].x, left[i].y);
-      // Kepala bulat menyatu dalam poligon yang sama (tanpa lingkaran terpisah).
-      const tipS = samples[samples.length - 1];
-      const prevS = samples[samples.length - 2];
-      const ang = Math.atan2(tipS.y - prevS.y, tipS.x - prevS.x);
-      for (let sIdx = 1; sIdx < 8; sIdx++) {
-        const a2 = ang - Math.PI / 2 + (Math.PI * sIdx) / 8;
-        ctx.lineTo(tipS.x + Math.cos(a2) * (tipS.w / 2), tipS.y + Math.sin(a2) * (tipS.w / 2));
-      }
-      for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i].x, right[i].y);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-      ctx.globalAlpha = 1;
-    };
-    gsap.ticker.add(ribbonTick);
-
-    /* ---------- Magnetic attraction ---------- */
+    /* ---------- Magnetic attraction (lerp di loop utama) ---------- */
     interface MagState {
       el: HTMLElement;
       baseCx: number;
       baseCy: number;
-      xTo: (v: number) => void;
-      yTo: (v: number) => void;
+      curX: number;
+      curY: number;
+      tgtX: number;
+      tgtY: number;
+      releasing: boolean;
     }
     let mag: MagState | null = null;
-    const magCache = new WeakMap<HTMLElement, { xTo: (v: number) => void; yTo: (v: number) => void }>();
 
     const magBase = (el: HTMLElement) => {
       const rect = el.getBoundingClientRect();
@@ -218,17 +125,10 @@ export default function Cursor() {
     };
 
     const releaseMagnetic = () => {
-      if (!mag) return;
-      const el = mag.el;
-      mag = null;
-      gsap.to(el, {
-        x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.45)', overwrite: 'auto',
-        onComplete: () => {
-          if (mag?.el === el) return; // sudah ter-engage lagi
-          el.classList.remove('is-magnetic');
-          gsap.set(el, { clearProps: 'transform' });
-        },
-      });
+      if (!mag || mag.releasing) return;
+      mag.releasing = true;
+      mag.tgtX = 0;
+      mag.tgtY = 0;
     };
 
     const engageMagnetic = (el: HTMLElement) => {
@@ -238,16 +138,13 @@ export default function Cursor() {
       if (el.classList.contains('menu-pill')) {
         gsap.set(el, { x: 0, y: 0, xPercent: -50, scale: 1 });
       }
-      let setters = magCache.get(el);
-      if (!setters) {
-        setters = {
-          xTo: gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' }),
-          yTo: gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' }),
-        };
-        magCache.set(el, setters);
-      }
       const { cx, cy } = magBase(el);
-      mag = { el, baseCx: cx, baseCy: cy, ...setters };
+      mag = {
+        el, baseCx: cx, baseCy: cy,
+        curX: Number(gsap.getProperty(el, 'x')) || 0,
+        curY: Number(gsap.getProperty(el, 'y')) || 0,
+        tgtX: 0, tgtY: 0, releasing: false,
+      };
     };
 
     const onScroll = () => {
@@ -258,11 +155,129 @@ export default function Cursor() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    /* ---------- Gerakan utama ---------- */
+    /* ---------- Satu loop rAF: lerp semua gerakan ---------- */
+    // Faktor lerp frame-rate independent: k = 1 - exp(-rate * dt).
+    // Rate 19 ~ lerp 0,27/frame @60fps (kepala showcase),
+    // rate 21 ~ chain-lag 0,30/frame @60fps (ekor showcase).
+    const lerpK = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
+    let raf = 0;
+    let lastT = performance.now();
+    let prevHeadX = head.x;
+
+    const drawRibbon = (dt: number) => {
+      if (!visible || ribbonSuppressed) {
+        if (ribbonDirty) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ribbonDirty = false;
+        }
+        return;
+      }
+      // Kepala ribbon = posisi dot hasil lerp; titik baru hanya saat
+      // kepala benar-benar bergerak, ekor mengejar berantai (chain-lag)
+      // sehingga pita melengkung mulus dan menyusut halus saat berhenti.
+      if (!trail.length || Math.hypot(head.x - trail[0].x, head.y - trail[0].y) > 1) {
+        trail.unshift({ x: head.x, y: head.y });
+      } else {
+        trail[0].x = head.x;
+        trail[0].y = head.y;
+      }
+      const kChain = lerpK(21, dt);
+      for (let i = 1; i < trail.length; i++) {
+        trail[i].x += (trail[i - 1].x - trail[i].x) * kChain;
+        trail[i].y += (trail[i - 1].y - trail[i].y) * kChain;
+      }
+      while (trail.length > 52) trail.pop();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ribbonDirty = trail.length >= 3;
+      if (trail.length < 3) return;
+      const speed = Math.hypot(trail[0].x - trail[2].x, trail[0].y - trail[2].y);
+      const targetWidth = Math.min(26, 11 + speed * 0.6);
+      smoothWidth += (targetWidth - smoothWidth) * lerpK(10, dt);
+      const left: Point[] = [], right: Point[] = [];
+      for (let i = 0; i < trail.length; i++) {
+        const p = trail[i];
+        const q = trail[Math.min(i + 1, trail.length - 1)];
+        const o = trail[Math.max(i - 1, 0)];
+        let dx = o.x - q.x, dy = o.y - q.y;
+        const len = Math.hypot(dx, dy) || 1;
+        dx /= len; dy /= len;
+        const w = (smoothWidth / 2) * Math.pow(1 - i / trail.length, 0.85);
+        left.push({ x: p.x - dy * w, y: p.y + dx * w });
+        right.push({ x: p.x + dy * w, y: p.y - dx * w });
+      }
+      const poly = [...left, ...right.reverse()];
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      // Difference: #b4ff99 di atas teal = lime; di atas teks putih =
+      // ungu gelap; di gambar terbalik. Satu poligon, kurva kuadratik
+      // melewati titik tengah antar titik agar tepi tidak patah.
+      ctx.fillStyle = '#b4ff99';
+      ctx.beginPath();
+      ctx.moveTo((poly[0].x + poly[1].x) / 2, (poly[0].y + poly[1].y) / 2);
+      for (let i = 1; i < poly.length; i++) {
+        const p = poly[i], n = poly[(i + 1) % poly.length];
+        ctx.quadraticCurveTo(p.x, p.y, (p.x + n.x) / 2, (p.y + n.y) / 2);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+      lastT = now;
+
+      const kHead = lerpK(19, dt);
+      head.x += (tx - head.x) * kHead;
+      head.y += (ty - head.y) * kHead;
+      const kRing = lerpK(11, dt);
+      ringPos.x += (tx - ringPos.x) * kRing;
+      ringPos.y += (ty - ringPos.y) * kRing;
+      const kPreview = lerpK(9, dt);
+      previewPos.x += (previewTgt.x - previewPos.x) * kPreview;
+      previewPos.y += (previewTgt.y - previewPos.y) * kPreview;
+
+      // Kecepatan horizontal kepala -> kemiringan label & preview,
+      // di-lerp juga dan kembali tegak sendiri saat gerakan berhenti.
+      const vx = (head.x - prevHeadX) / dt;
+      prevHeadX = head.x;
+      const clamp = (v: number, m: number) => Math.max(-m, Math.min(m, v));
+      const ringRotTgt = labelOn ? clamp(vx * 0.012, 16) : 0;
+      ringRot += (ringRotTgt - ringRot) * lerpK(10, dt);
+      const previewRotTgt = previewEl ? clamp(vx * 0.004, 5) : 0;
+      previewRot += (previewRotTgt - previewRot) * lerpK(8, dt);
+
+      dot.style.transform =
+        `translate3d(${head.x}px, ${head.y}px, 0) translate(-50%, -50%)`;
+      ring.style.transform =
+        `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%) rotate(${ringRot}deg)`;
+      preview.style.transform =
+        `translate3d(${previewPos.x}px, ${previewPos.y}px, 0) translateY(-50%) rotate(${previewRot}deg)`;
+
+      if (mag) {
+        const kMag = lerpK(14, dt);
+        mag.curX += (mag.tgtX - mag.curX) * kMag;
+        mag.curY += (mag.tgtY - mag.curY) * kMag;
+        gsap.set(mag.el, { x: mag.curX, y: mag.curY });
+        if (mag.releasing && Math.abs(mag.curX) < 0.1 && Math.abs(mag.curY) < 0.1) {
+          const el = mag.el;
+          mag = null;
+          el.classList.remove('is-magnetic');
+          gsap.set(el, { clearProps: 'transform' });
+        }
+      }
+
+      drawRibbon(dt);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    /* ---------- Event pointer: hanya mencatat target + hover state ---------- */
     const setVisible = (on: boolean) => {
       if (visible === on) return;
       visible = on;
-      gsap.to([dot, ring], { autoAlpha: on ? 1 : 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+      dot.style.opacity = on ? '1' : '0';
+      ring.style.opacity = on ? '1' : '0';
       if (!on) preview.classList.remove('is-on');
     };
 
@@ -282,13 +297,12 @@ export default function Cursor() {
       if (!visible) {
         // Masuk pertama / kembali dari luar jendela: mulai tepat di pointer,
         // tanpa meluncur dari posisi lama dan tanpa jejak ribbon menyapu.
-        rx = tx; ry = ty; points = [];
-        gsap.set([dot, ring], { x: tx, y: ty });
+        head.x = tx; head.y = ty;
+        ringPos.x = tx; ringPos.y = ty;
+        prevHeadX = tx;
+        trail = [{ x: tx, y: ty }];
       }
       setVisible(true);
-
-      dotX(tx); dotY(ty);
-      ringX(tx); ringY(ty);
 
       currentColor = colorFor(el);
       ring.style.setProperty('--cursor-c', currentColor);
@@ -302,6 +316,7 @@ export default function Cursor() {
       setRibbonSuppressed(clickable);
       const text = clickable ? '' : (target?.dataset.cursor ?? '');
       const tint = target?.dataset.cursorColor;
+      labelOn = Boolean(text);
       ring.classList.toggle('is-hover', Boolean(target) && !text);
       dot.classList.toggle('is-hover', clickable);
       ring.classList.toggle('is-label', Boolean(text));
@@ -311,11 +326,6 @@ export default function Cursor() {
       ring.style.width = text ? `${label.scrollWidth + 38}px` : '';
       ring.style.background = text ? (tint ?? '') : '';
       dot.classList.toggle('is-in-label', Boolean(text));
-      // Tag label miring mengikuti arah gerak horizontal, kembali tegak
-      // saat berhenti / label hilang (ala tag 'Fancy a drink?' referensi).
-      const tilt = text ? Math.max(-16, Math.min(16, (tx - prevTx) * 0.55)) : 0;
-      gsap.to(ring, { rotation: tilt, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
-      prevTx = tx;
 
       // Preview proyek melayang (kartu Selected); Archive punya preview
       // panel kanan sendiri dengan rasa gerak yang sama.
@@ -332,32 +342,30 @@ export default function Cursor() {
             previewImg.style.display = src ? '' : 'none';
           }
           // Muncul dari sisi cursor, tidak melompat dari posisi lama.
-          gsap.set(preview, { x: tx + 28, y: ty });
-          pvx = tx;
+          previewPos.x = tx + 28;
+          previewPos.y = ty;
         }
         preview.classList.toggle('is-on', Boolean(card));
       }
       if (card) {
         const flip = tx > window.innerWidth - 300;
-        previewX(flip ? tx - 268 : tx + 28);
-        previewY(Math.max(104, Math.min(window.innerHeight - 104, ty)));
-        // Kemiringan subtil mengikuti arah gerak horizontal.
-        const tilt = Math.max(-5, Math.min(5, (tx - pvx) * 0.08));
-        gsap.to(preview, { rotation: tilt, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
-        pvx = tx;
+        previewTgt.x = flip ? tx - 268 : tx + 28;
+        previewTgt.y = Math.max(104, Math.min(window.innerHeight - 104, ty));
       }
 
       // Magnetic: elemen tertarik sebagian ke arah cursor.
       const magEl = el.closest<HTMLElement>(MAGNETIC);
-      if (magEl !== (mag?.el ?? null)) {
+      if (magEl && magEl !== (mag?.el ?? null)) {
         releaseMagnetic();
-        if (magEl) engageMagnetic(magEl);
+        engageMagnetic(magEl);
+      } else if (!magEl) {
+        releaseMagnetic();
       }
-      if (mag) {
+      if (mag && !mag.releasing) {
         const strength = mag.el.classList.contains('menu-pill') ? 0.22 : 0.32;
-        const clamp = (v: number) => Math.max(-20, Math.min(20, v));
-        mag.xTo(clamp((tx - mag.baseCx) * strength));
-        mag.yTo(clamp((ty - mag.baseCy) * strength));
+        const clampMag = (v: number) => Math.max(-20, Math.min(20, v));
+        mag.tgtX = clampMag((tx - mag.baseCx) * strength);
+        mag.tgtY = clampMag((ty - mag.baseCy) * strength);
       }
     };
 
@@ -384,9 +392,12 @@ export default function Cursor() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', resize);
       document.documentElement.removeEventListener('mouseleave', onLeave);
-      gsap.ticker.remove(ribbonTick);
+      cancelAnimationFrame(raf);
       window.clearTimeout(ribbonShowTimer);
-      releaseMagnetic();
+      if (mag) {
+        mag.el.classList.remove('is-magnetic');
+        gsap.set(mag.el, { clearProps: 'transform' });
+      }
       document.documentElement.classList.remove('has-custom-cursor');
     };
   }, []);
